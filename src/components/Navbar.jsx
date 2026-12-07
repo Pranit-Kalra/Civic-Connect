@@ -1,4 +1,6 @@
-import React from 'react';
+// Navbar Component
+// Demonstrates conditional rendering based on user prop (logged in vs logged out)
+
 import { Link, useNavigate } from 'react-router-dom';
 import Button from './Button';
 
@@ -7,7 +9,7 @@ function Navbar({ currentUser, onLogout }) {
 
   const handleLogout = () => {
     onLogout();
-    navigate('/');
+    navigate('/login', { replace: true });
   };
 
   return (
@@ -26,15 +28,10 @@ function Navbar({ currentUser, onLogout }) {
         <li>
           <a href="#categories">Categories</a>
         </li>
-        <li>
-          <a href="#about">About Us</a>
-        </li>
-        <li>
-          <a href="#faq">FAQ</a>
-        </li>
 
         {currentUser ? (
           <>
+            {/* Direct dashboard link based on logged in role */}
             <li>
               <Link to={`/${currentUser.role}/dashboard`}>
                 Dashboard
