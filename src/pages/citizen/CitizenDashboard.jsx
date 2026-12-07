@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import StatCard from '../../components/StatCard';
 import IssueCard from '../../components/IssueCard';
 import Button from '../../components/Button';
+import CivicAnnouncements from '../../components/CivicAnnouncements';
 
 function CitizenDashboard({ issues, currentUser }) {
   const navigate = useNavigate();
@@ -122,6 +123,9 @@ function CitizenDashboard({ issues, currentUser }) {
           </div>
         )}
       </div>
+
+      {/* Live Fetched Public Advisories & Municipal Bulletins */}
+      <CivicAnnouncements />
     </div>
   );
 }

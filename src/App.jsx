@@ -11,6 +11,7 @@ import {
   initialUsers, 
   initialIssues 
 } from './data/mockData';
+import api from './services/api';
 
 // Import Shared Components
 import Navbar from './components/Navbar';
@@ -45,7 +46,7 @@ function DashboardLayout({ children, role }) {
   return (
     <div className="dashboard-layout">
       <Sidebar role={role} />
-      <div className="dashboard-body">
+      <div className="dashboard-body dashboard-outlined">
         {children}
       </div>
     </div>
@@ -60,7 +61,13 @@ const getStoredUser = () => {
     const saved = localStorage.getItem(AUTH_STORAGE_KEY);
     if (!saved) return null;
     const parsed = JSON.parse(saved);
-    if (parsed && typeof parsed === 'object' && VALID_ROLES.includes(parsed.role)) {
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      VALID_ROLES.includes(parsed.role) &&
+      parsed.email !== 'amit.kumar@example.com' &&
+      parsed.email !== 'neha.gupta@example.com'
+    ) {
       return parsed;
     }
     localStorage.removeItem(AUTH_STORAGE_KEY);
@@ -71,13 +78,98 @@ const getStoredUser = () => {
   }
 };
 
+const getStoredUsers = () => {
+  const saved = localStorage.getItem('civic_users');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        return parsed.filter(
+          (u) => u.email !== 'amit.kumar@example.com' && u.email !== 'neha.gupta@example.com'
+        );
+      }
+    } catch (e) {
+      console.error('Error reading civic_users', e);
+    }
+  }
+  return initialUsers;
+};
+
+const getStoredIssues = () => {
+  const saved = localStorage.getItem('civic_issues');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch (e) {
+      console.error('Error reading civic_issues', e);
+    }
+  }
+  return initialIssues;
+};
+
+const getStoredResolvers = () => {
+  const saved = localStorage.getItem('civic_resolvers');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch (e) {
+      console.error('Error reading civic_resolvers', e);
+    }
+  }
+  return initialResolvers;
+};
+
 function App() {
-  // 1. Central React State (Simulating Database in memory)
+  // 1. Central React State (Simulating Database in memory + localStorage)
   const [currentUser, setCurrentUser] = useState(getStoredUser);
-  const [issues, setIssues] = useState(initialIssues);
-  const [resolvers, setResolvers] = useState(initialResolvers);
-  const [users, setUsers] = useState(initialUsers);
+  const [issues, setIssues] = useState(getStoredIssues);
+  const [resolvers, setResolvers] = useState(getStoredResolvers);
+  const [users, setUsers] = useState(getStoredUsers);
   const [departments, setDepartments] = useState(initialDepartments);
+  const [isLoadingApi, setIsLoadingApi] = useState(true);
+  const [apiConnected, setApiConnected] = useState(false);
+
+  // Fetch initial data from REST API endpoints on component mount
+  useEffect(() => {
+    const fetchPlatformData = async () => {
+      try {
+        setIsLoadingApi(true);
+        const [fetchedIssues, fetchedResolvers, fetchedDepartments, fetchedUsers] = await Promise.all([
+          api.getIssues(),
+          api.getResolvers(),
+          api.getDepartments(),
+          api.getUsers()
+        ]);
+
+        if (fetchedIssues && fetchedIssues.length > 0) setIssues(fetchedIssues);
+        if (fetchedResolvers && fetchedResolvers.length > 0) setResolvers(fetchedResolvers);
+        if (fetchedDepartments && fetchedDepartments.length > 0) setDepartments(fetchedDepartments);
+        if (fetchedUsers) setUsers(fetchedUsers);
+        setApiConnected(true);
+      } catch (err) {
+        console.error('[App] Failed to load data from API:', err);
+      } finally {
+        setIsLoadingApi(false);
+      }
+    };
+
+    fetchPlatformData();
+  }, []);
+
+  // Persist platform data to localStorage
+  useEffect(() => {
+    localStorage.setItem('civic_users', JSON.stringify(users));
+  }, [users]);
+
+  useEffect(() => {
+    localStorage.setItem('civic_resolvers', JSON.stringify(resolvers));
+  }, [resolvers]);
+
+  useEffect(() => {
+    localStorage.setItem('civic_issues', JSON.stringify(issues));
+  }, [issues]);
 
   // Sync auth state across browser tabs when localStorage changes
   useEffect(() => {
@@ -91,7 +183,7 @@ function App() {
   }, []);
 
   // 2. State Mutation Handler Functions (passed down to child pages via PROPS)
-  
+
   // Login & Logout Handlers
   const handleLogin = (userObj) => {
     setCurrentUser(userObj);
@@ -112,12 +204,13 @@ function App() {
   };
 
   // Add new issue submitted by Citizen
-  const handleAddIssue = (newIssue) => {
+  const handleAddIssue = async (newIssue) => {
     setIssues((prevIssues) => [newIssue, ...prevIssues]);
+    await api.createIssue(newIssue);
   };
 
   // Update status & resolution details (used by Resolver & Admin)
-  const handleUpdateStatus = (issueId, newStatus, resolutionNote = '') => {
+  const handleUpdateStatus = async (issueId, newStatus, resolutionNote = '') => {
     setIssues((prevIssues) =>
       prevIssues.map((issue) => {
         if (issue.id === issueId) {
@@ -130,10 +223,11 @@ function App() {
         return issue;
       })
     );
+    await api.updateIssueStatus(issueId, newStatus, resolutionNote);
   };
 
   // Assign issue to a resolver (used by Admin)
-  const handleAssignResolver = (issueId, resolverName, resolverId) => {
+  const handleAssignResolver = async (issueId, resolverName, resolverId) => {
     setIssues((prevIssues) =>
       prevIssues.map((issue) => {
         if (issue.id === issueId) {
@@ -147,11 +241,13 @@ function App() {
         return issue;
       })
     );
+    await api.assignResolver(issueId, resolverName, resolverId);
   };
 
   // Add new user (Citizen registration)
-  const handleAddUser = (newUser) => {
+  const handleAddUser = async (newUser) => {
     setUsers((prevUsers) => [...prevUsers, newUser]);
+    await api.registerUser(newUser);
   };
 
   // Add new resolver (Admin management)
@@ -168,7 +264,7 @@ function App() {
   return (
     <div className="app-container">
       {/* Navbar rendered on all pages */}
-      <Navbar currentUser={currentUser} onLogout={handleLogout} />
+      <Navbar currentUser={currentUser} onLogout={handleLogout} apiConnected={apiConnected} />
 
       <main className="main-content">
         <Routes>
@@ -176,11 +272,11 @@ function App() {
           <Route path="/" element={<Home currentUser={currentUser} />} />
           <Route 
             path="/login" 
-            element={<Login onLogin={handleLogin} initialUsers={users} />} 
+            element={<Login onLogin={handleLogin} initialUsers={users} resolvers={resolvers} />} 
           />
           <Route 
             path="/register" 
-            element={<Register onLogin={handleLogin} onAddUser={handleAddUser} />} 
+            element={<Register onLogin={handleLogin} onAddUser={handleAddUser} users={users} resolvers={resolvers} />} 
           />
 
           {/* Citizen Routes */}

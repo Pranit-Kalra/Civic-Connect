@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Amit Kumar",
+    "email": "amit.kumar@example.com",
+    "phone": "9876543210",
+    "city": "Rajpura",
+    "role": "citizen",
+    "joinedDate": "10 Aug 2026"
+  },
+  {
+    "id": 2,
+    "name": "Neha Gupta",
+    "email": "neha.gupta@example.com",
+    "phone": "9876543211",
+    "city": "Rajpura",
+    "role": "citizen",
+    "joinedDate": "12 Aug 2026"
+  }
+]

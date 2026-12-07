@@ -1,0 +1,32 @@
+[
+  {
+    "id": "anc-1",
+    "title": "Scheduled Water Pipeline Maintenance in Sector 4 & 7",
+    "description": "Water supply line flushing and pressure regulator replacement will occur tomorrow from 10:00 AM to 2:00 PM. Please store necessary water.",
+    "department": "Water Supply & Drainage",
+    "icon": "🚰",
+    "urgency": "High",
+    "date": "Today, 08:30 AM",
+    "active": true
+  },
+  {
+    "id": "anc-2",
+    "title": "Clean Neighborhood Drive: Special Electronic Waste Collection",
+    "description": "Municipal sanitation trucks will collect discarded batteries, e-waste, and large appliances every Saturday across all designated wards.",
+    "department": "Sanitation & Waste Management",
+    "icon": "♻️",
+    "urgency": "Medium",
+    "date": "Yesterday",
+    "active": true
+  },
+  {
+    "id": "anc-3",
+    "title": "Solar LED Streetlamp Upgrades on Main Avenue",
+    "description": "45 new energy-efficient solar streetlights have been installed along Market Road and School Road to improve night pedestrian safety.",
+    "department": "Electricity & Lighting",
+    "icon": "💡",
+    "urgency": "Info",
+    "date": "23 Aug 2026",
+    "active": true
+  }
+]
