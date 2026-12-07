@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
+import PublicComments from '../components/PublicComments';
 
 function Home({ currentUser }) {
   const navigate = useNavigate();
@@ -87,7 +88,7 @@ function Home({ currentUser }) {
         </div>
       </section>
 
-      <section id="how-it-works" className="section">
+      <section id="how-it-works" className="section section-outlined">
         <h2 className="section-title">How CivicConnect Works</h2>
         <p className="section-subtitle">A transparent 4-step workflow to resolve community grievances fast.</p>
 
@@ -115,7 +116,7 @@ function Home({ currentUser }) {
         </div>
       </section>
 
-      <section id="categories" className="section" style={{ backgroundColor: '#ffffff', borderRadius: '16px', margin: '2rem auto' }}>
+      <section id="categories" className="section section-outlined" style={{ backgroundColor: '#ffffff', borderRadius: '20px', margin: '2.5rem auto' }}>
         <h2 className="section-title">Issue Categories</h2>
         <p className="section-subtitle">We help manage and resolve problems across multiple departments.</p>
 
@@ -154,7 +155,7 @@ function Home({ currentUser }) {
       </section>
 
       <section id="about" className="about-us-section">
-        <div className="about-us-container">
+        <div className="about-us-container section-outlined">
           <h2 className="about-title">About CivicConnect</h2>
           <p className="about-subtitle">
             CivicConnect is a modern community engagement platform designed to empower citizens and bridge the communication gap with municipal authorities for a cleaner, safer, and better-managed neighborhood.
@@ -203,58 +204,18 @@ function Home({ currentUser }) {
         </div>
       </section>
 
-      <section className="testimonials-section">
-        <div className="section" style={{ padding: '0' }}>
-          <h2 className="section-title">Community Feedback</h2>
-          <p className="section-subtitle">See how citizens & technicians are making a real difference together.</p>
+      <section id="community-feedback" className="testimonials-section">
+        <div className="section section-outlined" style={{ padding: '3rem 2rem' }}>
+          <h2 className="section-title">Community Ratings & Feedback</h2>
+          <p className="section-subtitle">
+            Verified ratings, real-time public reviews, and municipal resolution updates from local citizens.
+          </p>
 
-          <div className="testimonials-grid">
-            <div className="testimonial-card">
-              <div className="rating-stars">★★★★★</div>
-              <p className="testimonial-text">
-                "Reported an overflowing garbage dump in my street. Within 24 hours, the municipal team cleared it and marked it resolved with photo proof!"
-              </p>
-              <div className="testimonial-user">
-                <div className="user-avatar">R</div>
-                <div className="user-details">
-                  <h4>Rohan Mehta</h4>
-                  <span>Verified Citizen</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="testimonial-card">
-              <div className="rating-stars">★★★★★</div>
-              <p className="testimonial-text">
-                "CivicConnect makes my job as a field technician so much easier. I get assigned clear tickets with exact locations and issue details."
-              </p>
-              <div className="testimonial-user">
-                <div className="user-avatar">S</div>
-                <div className="user-details">
-                  <h4>Suresh Kumar</h4>
-                  <span>Electrical Department Resolver</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="testimonial-card">
-              <div className="rating-stars">★★★★★</div>
-              <p className="testimonial-text">
-                "A broken streetlight near our local school was fixed right away. Complete transparency from pending to resolved status!"
-              </p>
-              <div className="testimonial-user">
-                <div className="user-avatar">P</div>
-                <div className="user-details">
-                  <h4>Priya Sharma</h4>
-                  <span>Resident Association Officer</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <PublicComments currentUser={currentUser} />
         </div>
       </section>
 
-      <section id="faq" className="faq-section">
+      <section id="faq" className="faq-section section-outlined">
         <h2 className="section-title">Frequently Asked Questions</h2>
         <p className="section-subtitle">Everything you need to know about CivicConnect.</p>
 

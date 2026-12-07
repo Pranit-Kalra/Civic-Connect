@@ -8,6 +8,7 @@ import {
   initialUsers, 
   initialIssues 
 } from './data/mockData';
+import api from './services/api';
 
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
@@ -35,7 +36,7 @@ function DashboardLayout({ children, role }) {
   return (
     <div className="dashboard-layout">
       <Sidebar role={role} />
-      <div className="dashboard-body">
+      <div className="dashboard-body dashboard-outlined">
         {children}
       </div>
     </div>
@@ -48,7 +49,6 @@ const getStoredUsers = () => {
     try {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed)) {
-
         return parsed.filter(u => u.email !== 'amit.kumar@example.com' && u.email !== 'neha.gupta@example.com');
       }
     } catch (e) {
@@ -100,12 +100,40 @@ const getStoredResolvers = () => {
 };
 
 function App() {
-
   const [users, setUsers] = useState(getStoredUsers);
   const [currentUser, setCurrentUser] = useState(getStoredCurrentUser);
   const [issues, setIssues] = useState(getStoredIssues);
   const [resolvers, setResolvers] = useState(getStoredResolvers);
   const [departments, setDepartments] = useState(initialDepartments);
+  const [isLoadingApi, setIsLoadingApi] = useState(true);
+  const [apiConnected, setApiConnected] = useState(false);
+
+  // Fetch initial data from REST API endpoints on component mount
+  useEffect(() => {
+    const fetchPlatformData = async () => {
+      try {
+        setIsLoadingApi(true);
+        const [fetchedIssues, fetchedResolvers, fetchedDepartments, fetchedUsers] = await Promise.all([
+          api.getIssues(),
+          api.getResolvers(),
+          api.getDepartments(),
+          api.getUsers()
+        ]);
+
+        if (fetchedIssues && fetchedIssues.length > 0) setIssues(fetchedIssues);
+        if (fetchedResolvers && fetchedResolvers.length > 0) setResolvers(fetchedResolvers);
+        if (fetchedDepartments && fetchedDepartments.length > 0) setDepartments(fetchedDepartments);
+        if (fetchedUsers) setUsers(fetchedUsers);
+        setApiConnected(true);
+      } catch (err) {
+        console.error('[App] Failed to load data from API:', err);
+      } finally {
+        setIsLoadingApi(false);
+      }
+    };
+
+    fetchPlatformData();
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('civic_users', JSON.stringify(users));
@@ -135,11 +163,12 @@ function App() {
     setCurrentUser(null);
   };
 
-  const handleAddIssue = (newIssue) => {
+  const handleAddIssue = async (newIssue) => {
     setIssues((prevIssues) => [newIssue, ...prevIssues]);
+    await api.createIssue(newIssue);
   };
 
-  const handleUpdateStatus = (issueId, newStatus, resolutionNote = '') => {
+  const handleUpdateStatus = async (issueId, newStatus, resolutionNote = '') => {
     setIssues((prevIssues) =>
       prevIssues.map((issue) => {
         if (issue.id === issueId) {
@@ -152,9 +181,10 @@ function App() {
         return issue;
       })
     );
+    await api.updateIssueStatus(issueId, newStatus, resolutionNote);
   };
 
-  const handleAssignResolver = (issueId, resolverName, resolverId) => {
+  const handleAssignResolver = async (issueId, resolverName, resolverId) => {
     setIssues((prevIssues) =>
       prevIssues.map((issue) => {
         if (issue.id === issueId) {
@@ -168,10 +198,12 @@ function App() {
         return issue;
       })
     );
+    await api.assignResolver(issueId, resolverName, resolverId);
   };
 
-  const handleAddUser = (newUser) => {
+  const handleAddUser = async (newUser) => {
     setUsers((prevUsers) => [...prevUsers, newUser]);
+    await api.registerUser(newUser);
   };
 
   const handleAddResolver = (newResolver) => {
@@ -181,7 +213,7 @@ function App() {
 
   return (
     <div className="app-container">
-      <Navbar currentUser={currentUser} onLogout={handleLogout} />
+      <Navbar currentUser={currentUser} onLogout={handleLogout} apiConnected={apiConnected} />
 
       <main className="main-content">
         <Routes>

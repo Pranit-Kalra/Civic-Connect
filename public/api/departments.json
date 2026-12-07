@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Road & Transport", "code": "RT", "icon": "🛣️", "totalStaff": 12 },
+  { "id": 2, "name": "Sanitation & Waste Management", "code": "SWM", "icon": "🗑️", "totalStaff": 18 },
+  { "id": 3, "name": "Water Supply & Drainage", "code": "WSD", "icon": "🚰", "totalStaff": 15 },
+  { "id": 4, "name": "Electricity & Lighting", "code": "EL", "icon": "💡", "totalStaff": 10 },
+  { "id": 5, "name": "Public Parks & Property", "code": "PPP", "icon": "🌳", "totalStaff": 8 }
+]

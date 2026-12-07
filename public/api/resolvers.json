@@ -1,0 +1,50 @@
+[
+  {
+    "id": 101,
+    "name": "Rahul Sharma",
+    "email": "rahul.sharma@civicconnect.gov",
+    "password": "resolver123",
+    "department": "Road & Transport",
+    "departmentId": 1,
+    "role": "resolver",
+    "phone": "+91 98765 43210",
+    "assignedIssuesCount": 4,
+    "status": "Active"
+  },
+  {
+    "id": 102,
+    "name": "Priya Patel",
+    "email": "priya.patel@civicconnect.gov",
+    "password": "resolver123",
+    "department": "Sanitation & Waste Management",
+    "departmentId": 2,
+    "role": "resolver",
+    "phone": "+91 98765 43211",
+    "assignedIssuesCount": 3,
+    "status": "Active"
+  },
+  {
+    "id": 103,
+    "name": "Vikram Singh",
+    "email": "vikram.singh@civicconnect.gov",
+    "password": "resolver123",
+    "department": "Water Supply & Drainage",
+    "departmentId": 3,
+    "role": "resolver",
+    "phone": "+91 98765 43212",
+    "assignedIssuesCount": 2,
+    "status": "Active"
+  },
+  {
+    "id": 104,
+    "name": "Anita Roy",
+    "email": "anita.roy@civicconnect.gov",
+    "password": "resolver123",
+    "department": "Electricity & Lighting",
+    "departmentId": 4,
+    "role": "resolver",
+    "phone": "+91 98765 43213",
+    "assignedIssuesCount": 3,
+    "status": "Active"
+  }
+]
