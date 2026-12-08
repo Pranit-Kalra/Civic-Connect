@@ -30,7 +30,7 @@ function ManageUsers({ users }) {
       </div>
 
       <div className="table-container">
-        <table className="custom-table">
+        <table className="custom-table mobile-card-table">
           <thead>
             <tr>
               <th>User ID</th>
@@ -44,7 +44,7 @@ function ManageUsers({ users }) {
           </thead>
           <tbody>
             {filteredUsers.length === 0 ? (
-              <tr>
+              <tr className="empty-table-row">
                 <td colSpan="7" style={{ textAlign: 'center', padding: '2rem' }}>
                   No users found matching "{searchTerm}".
                 </td>
@@ -52,17 +52,17 @@ function ManageUsers({ users }) {
             ) : (
               filteredUsers.map((user) => (
                 <tr key={user.id}>
-                  <td><strong>#{user.id}</strong></td>
-                  <td><strong>{user.name}</strong></td>
-                  <td>{user.email}</td>
-                  <td>{user.phone || 'N/A'}</td>
-                  <td>📍 {user.city || 'Rajpura'}</td>
-                  <td>
+                  <td data-label="User ID"><strong>#{user.id}</strong></td>
+                  <td data-label="Full Name"><strong>{user.name}</strong></td>
+                  <td data-label="Email">{user.email}</td>
+                  <td data-label="Phone">{user.phone || 'N/A'}</td>
+                  <td data-label="City">📍 {user.city || 'Rajpura'}</td>
+                  <td data-label="System Role">
                     <span className="role-tag" style={{ backgroundColor: user.role === 'admin' ? '#ef4444' : user.role === 'resolver' ? '#8b5cf6' : '#2563eb' }}>
                       {user.role}
                     </span>
                   </td>
-                  <td>{user.joinedDate || '10 Jan 2026'}</td>
+                  <td data-label="Joined Date">{user.joinedDate || '10 Jan 2026'}</td>
                 </tr>
               ))
             )}
