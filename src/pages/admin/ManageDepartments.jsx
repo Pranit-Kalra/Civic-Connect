@@ -22,10 +22,10 @@ function ManageDepartments({ departments, resolvers }) {
                 <span className="category-pill">{dept.code}</span>
               </div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.4rem' }}>{dept.name}</h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1rem' }}>
+              <p className="dept-card-desc">
                 Responsible for public infrastructure repair and maintenance.
               </p>
-              <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '0.75rem', fontSize: '0.85rem', color: '#334155', fontWeight: 600 }}>
+              <div className="dept-card-footer">
                 👥 Active Resolvers: {staffInDept} staff member(s)
               </div>
             </div>

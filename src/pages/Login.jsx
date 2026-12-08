@@ -197,9 +197,9 @@ function Login({ onLogin, initialUsers = [], resolvers = [] }) {
             </div>
           </div>
 
-          <div style={{ backgroundColor: '#f8fafc', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.8rem', color: '#64748b', marginBottom: '1rem' }}>
+          <div className="auth-demo-box">
             💡 <strong>System Accounts & Passwords:</strong><br />
-            • <strong>Citizen:</strong> No default citizen accounts. <Link to="/register" style={{ color: '#2563eb', fontWeight: 600 }}>Create a new account</Link> to log in.<br />
+            • <strong>Citizen:</strong> No default citizen accounts. <Link to="/register" className="auth-inline-link">Create a new account</Link> to log in.<br />
             • <strong>Resolvers:</strong> <code>rahul.sharma@civicconnect.gov</code> / Password: <code>resolver123</code><br />
             • <strong>Admin:</strong> <code>admin@civicconnect.gov</code> / Password: <code>admin123</code>
           </div>

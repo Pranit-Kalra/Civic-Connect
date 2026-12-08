@@ -21,7 +21,7 @@ function AdminDashboard({ issues, resolvers, users, departments }) {
         </div>
       </div>
 
-      <div className="alert-banner" style={{ backgroundColor: '#fef3c7', borderColor: '#f59e0b', color: '#92400e' }}>
+      <div className="alert-banner admin-role-banner">
         👑 <strong>Admin Role:</strong> Full system access to assign tickets, reassign department resolvers, manage registered citizens, and inspect municipal analytics.
       </div>
 

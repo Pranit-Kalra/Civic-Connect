@@ -17,6 +17,8 @@ import api from './services/api';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import ProtectedRoute from './components/ProtectedRoute';
+import AccessibilityMenu from './components/AccessibilityMenu';
+import ReadingGuide from './components/ReadingGuide';
 
 // Import Public Pages
 import Home from './pages/Home';
@@ -412,6 +414,9 @@ function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      <ReadingGuide />
+      <AccessibilityMenu />
     </div>
   );
 }
