@@ -25,7 +25,7 @@ function Navbar({ currentUser, onLogout }) {
     <nav className="navbar">
       <div className="navbar-top-row">
         <Link to="/" className="navbar-brand" onClick={closeMenu}>
-          🏛️ Civic<span>Connect</span>
+          <span className="a11y-preserve-visual" aria-hidden="true">🏛️</span> Civic<span>Connect</span>
         </Link>
 
         <button
