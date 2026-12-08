@@ -121,11 +121,11 @@ function ReportIssue({ onAddIssue, currentUser }) {
             </small>
           </div>
 
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
-            <Button type="submit" variant="primary">
+          <div className="form-actions-row">
+            <Button type="submit" variant="primary" className="mobile-full-btn">
               🚀 Submit Issue Complaint
             </Button>
-            <Button type="button" variant="outline" onClick={() => navigate('/citizen/dashboard')}>
+            <Button type="button" variant="outline" className="mobile-full-btn" onClick={() => navigate('/citizen/dashboard')}>
               Cancel
             </Button>
           </div>

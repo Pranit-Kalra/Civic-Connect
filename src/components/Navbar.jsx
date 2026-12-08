@@ -1,76 +1,103 @@
 // Navbar Component
 // Demonstrates conditional rendering based on user prop (logged in vs logged out)
 
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Button from './Button';
 
-function Navbar({ currentUser, onLogout, apiConnected = true }) {
+function Navbar({ currentUser, onLogout }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpenPath, setMenuOpenPath] = useState(null);
+  const isMenuOpen = menuOpenPath === location.pathname;
+
+  const closeMenu = () => setMenuOpenPath(null);
+  const toggleMenu = () =>
+    setMenuOpenPath((prev) => (prev === location.pathname ? null : location.pathname));
 
   const handleLogout = () => {
+    closeMenu();
     onLogout();
     navigate('/login', { replace: true });
   };
 
   return (
     <nav className="navbar">
-      <Link to="/" className="navbar-brand">
-        🏛️ Civic<span>Connect</span>
-      </Link>
+      <div className="navbar-top-row">
+        <Link to="/" className="navbar-brand" onClick={closeMenu}>
+          🏛️ Civic<span>Connect</span>
+        </Link>
 
-      {/* Outlined navigation container outside How It Works, Categories, About Us, Feedback, FAQ, Dashboard */}
-      <div className="navbar-nav-outline-wrapper">
-        <ul className="navbar-nav-list">
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <a href="#how-it-works">How It Works</a>
-          </li>
-          <li>
-            <a href="#categories">Categories</a>
-          </li>
-          <li>
-            <a href="#about">About Us</a>
-          </li>
-          <li>
-            <a href="#community-feedback">Feedback</a>
-          </li>
-          <li>
-            <a href="#faq">FAQ</a>
-          </li>
-          <li>
-            <Link
-              to={currentUser ? `/${currentUser.role}/dashboard` : "/login"}
-              className="nav-dashboard-link"
-            >
-              Dashboard
-            </Link>
-          </li>
-        </ul>
+        <button
+          type="button"
+          className={`navbar-hamburger ${isMenuOpen ? 'is-open' : ''}`}
+          onClick={toggleMenu}
+          aria-expanded={isMenuOpen}
+          aria-controls="primary-navigation"
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        >
+          <span className="hamburger-line" />
+          <span className="hamburger-line" />
+          <span className="hamburger-line" />
+        </button>
       </div>
 
-      <div className="navbar-auth-actions">
-        {currentUser ? (
-          <>
-            <div className="user-pill">
-              <span>👤 <strong>{currentUser.name}</strong></span>
-              <span className="role-tag">{currentUser.role}</span>
-            </div>
-            <Button variant="secondary" size="sm" onClick={handleLogout}>
-              Logout
-            </Button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">
-              <Button variant="outline" size="sm">Login</Button>
-            </Link>
-            <Link to="/register">
-              <Button variant="primary" size="sm">Register</Button>
-            </Link>
-          </>
-        )}
+      <div id="primary-navigation" className={`navbar-menu ${isMenuOpen ? 'open' : ''}`}>
+        {/* Outlined navigation container outside How It Works, Categories, About Us, Feedback, FAQ, Dashboard */}
+        <div className="navbar-nav-outline-wrapper">
+          <ul className="navbar-nav-list">
+            <li>
+              <Link to="/" onClick={closeMenu}>Home</Link>
+            </li>
+            <li>
+              <a href="#how-it-works" onClick={closeMenu}>How It Works</a>
+            </li>
+            <li>
+              <a href="#categories" onClick={closeMenu}>Categories</a>
+            </li>
+            <li>
+              <a href="#about" onClick={closeMenu}>About Us</a>
+            </li>
+            <li>
+              <a href="#community-feedback" onClick={closeMenu}>Feedback</a>
+            </li>
+            <li>
+              <a href="#faq" onClick={closeMenu}>FAQ</a>
+            </li>
+            <li>
+              <Link
+                to={currentUser ? `/${currentUser.role}/dashboard` : '/login'}
+                className="nav-dashboard-link"
+                onClick={closeMenu}
+              >
+                Dashboard
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="navbar-auth-actions">
+          {currentUser ? (
+            <>
+              <div className="user-pill">
+                <span>👤 <strong>{currentUser.name}</strong></span>
+                <span className="role-tag">{currentUser.role}</span>
+              </div>
+              <Button variant="secondary" size="sm" onClick={handleLogout}>
+                Logout
+              </Button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" onClick={closeMenu}>
+                <Button variant="outline" size="sm">Login</Button>
+              </Link>
+              <Link to="/register" onClick={closeMenu}>
+                <Button variant="primary" size="sm">Register</Button>
+              </Link>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   );

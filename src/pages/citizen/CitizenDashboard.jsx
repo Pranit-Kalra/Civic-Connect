@@ -87,9 +87,9 @@ function CitizenDashboard({ issues, currentUser }) {
       </div>
 
       <div style={{ marginTop: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+        <div className="section-header-row">
           <h2>Your Recent Submissions ({citizenIssues.length})</h2>
-          <Link to="/citizen/issues" style={{ color: '#2563eb', fontWeight: 600, fontSize: '0.9rem' }}>
+          <Link to="/citizen/issues" className="section-action-link">
             View All Submissions →
           </Link>
         </div>

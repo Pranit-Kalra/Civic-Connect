@@ -1,19 +1,20 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import StatusBadge from '../../components/StatusBadge';
 import Button from '../../components/Button';
 
-function AssignedIssues({ issues, currentUser, onUpdateStatus }) {
+function AssignedIssues({ issues, currentUser }) {
   const [filterStatus, setFilterStatus] = useState('All');
   const navigate = useNavigate();
 
   const assigned = currentUser
-    ? issues.filter(i => i.assignedTo === currentUser.name || i.resolverId === currentUser.id)
-    : issues.filter(i => i.assignedTo !== null);
+    ? issues.filter((i) => i.assignedTo === currentUser.name || i.resolverId === currentUser.id)
+    : issues.filter((i) => i.assignedTo !== null);
 
-  const displayed = filterStatus === 'All'
-    ? assigned
-    : assigned.filter(i => i.status === filterStatus);
+  const displayed =
+    filterStatus === 'All'
+      ? assigned
+      : assigned.filter((i) => i.status === filterStatus);
 
   return (
     <div>
@@ -24,10 +25,11 @@ function AssignedIssues({ issues, currentUser, onUpdateStatus }) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
-        {['All', 'Assigned', 'In Progress', 'Resolved'].map((st) => (
+      <div className="filter-pills-row">
+        {['All', 'Pending', 'Assigned', 'In Progress', 'Resolved'].map((st) => (
           <button
             key={st}
+            type="button"
             className={`btn btn-sm ${filterStatus === st ? 'btn-primary' : 'btn-outline'}`}
             onClick={() => setFilterStatus(st)}
           >
@@ -37,7 +39,7 @@ function AssignedIssues({ issues, currentUser, onUpdateStatus }) {
       </div>
 
       <div className="table-container">
-        <table className="custom-table">
+        <table className="custom-table mobile-card-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -51,7 +53,7 @@ function AssignedIssues({ issues, currentUser, onUpdateStatus }) {
           </thead>
           <tbody>
             {displayed.length === 0 ? (
-              <tr>
+              <tr className="empty-table-row">
                 <td colSpan="7" style={{ textAlign: 'center', padding: '2rem' }}>
                   No complaints found for status filter "{filterStatus}".
                 </td>
@@ -59,25 +61,25 @@ function AssignedIssues({ issues, currentUser, onUpdateStatus }) {
             ) : (
               displayed.map((issue) => (
                 <tr key={issue.id}>
-                  <td><strong>#{issue.id}</strong></td>
-                  <td>
-                    <strong>{issue.title}</strong>
-                    <div style={{ fontSize: '0.78rem', color: '#64748b' }}>By: {issue.reportedBy}</div>
-                  </td>
-                  <td><span className="category-pill">{issue.category}</span></td>
-                  <td>📍 {issue.location}</td>
-                  <td><StatusBadge status={issue.status} /></td>
-                  <td>📅 {issue.date}</td>
-                  <td>
-                    <div style={{ display: 'flex', gap: '0.4rem' }}>
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() => navigate(`/resolver/issues/${issue.id}`)}
-                      >
-                        Manage & Update →
-                      </Button>
+                  <td data-label="ID"><strong>#{issue.id}</strong></td>
+                  <td data-label="Ticket Title">
+                    <div>
+                      <strong>{issue.title}</strong>
+                      <div className="table-subtext">By: {issue.reportedBy}</div>
                     </div>
+                  </td>
+                  <td data-label="Category"><span className="category-pill">{issue.category}</span></td>
+                  <td data-label="Location">📍 {issue.location}</td>
+                  <td data-label="Status"><StatusBadge status={issue.status} /></td>
+                  <td data-label="Reported Date">📅 {issue.date}</td>
+                  <td data-label="Action" className="table-action-cell">
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => navigate(`/resolver/issues/${issue.id}`)}
+                    >
+                      Manage & Update →
+                    </Button>
                   </td>
                 </tr>
               ))

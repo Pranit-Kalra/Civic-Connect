@@ -128,14 +128,11 @@ function App() {
   const [resolvers, setResolvers] = useState(getStoredResolvers);
   const [users, setUsers] = useState(getStoredUsers);
   const [departments, setDepartments] = useState(initialDepartments);
-  const [isLoadingApi, setIsLoadingApi] = useState(true);
-  const [apiConnected, setApiConnected] = useState(false);
 
   // Fetch initial data from REST API endpoints on component mount
   useEffect(() => {
     const fetchPlatformData = async () => {
       try {
-        setIsLoadingApi(true);
         const [fetchedIssues, fetchedResolvers, fetchedDepartments, fetchedUsers] = await Promise.all([
           api.getIssues(),
           api.getResolvers(),
@@ -147,11 +144,8 @@ function App() {
         if (fetchedResolvers && fetchedResolvers.length > 0) setResolvers(fetchedResolvers);
         if (fetchedDepartments && fetchedDepartments.length > 0) setDepartments(fetchedDepartments);
         if (fetchedUsers) setUsers(fetchedUsers);
-        setApiConnected(true);
       } catch (err) {
         console.error('[App] Failed to load data from API:', err);
-      } finally {
-        setIsLoadingApi(false);
       }
     };
 
@@ -264,7 +258,7 @@ function App() {
   return (
     <div className="app-container">
       {/* Navbar rendered on all pages */}
-      <Navbar currentUser={currentUser} onLogout={handleLogout} apiConnected={apiConnected} />
+      <Navbar currentUser={currentUser} onLogout={handleLogout} />
 
       <main className="main-content">
         <Routes>

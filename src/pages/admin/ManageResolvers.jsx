@@ -118,7 +118,7 @@ function ManageResolvers({ resolvers, departments, onAddResolver }) {
       )}
 
       <div className="table-container">
-        <table className="custom-table">
+        <table className="custom-table mobile-card-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -132,12 +132,12 @@ function ManageResolvers({ resolvers, departments, onAddResolver }) {
           <tbody>
             {resolvers.map((res) => (
               <tr key={res.id}>
-                <td><strong>#{res.id}</strong></td>
-                <td><strong>{res.name}</strong></td>
-                <td><span className="category-pill">{res.department}</span></td>
-                <td>{res.email}</td>
-                <td>📞 {res.phone}</td>
-                <td>
+                <td data-label="ID"><strong>#{res.id}</strong></td>
+                <td data-label="Resolver Name"><strong>{res.name}</strong></td>
+                <td data-label="Department"><span className="category-pill">{res.department}</span></td>
+                <td data-label="Email">{res.email}</td>
+                <td data-label="Phone">📞 {res.phone}</td>
+                <td data-label="Status">
                   <span className="badge badge-resolved">• Active</span>
                 </td>
               </tr>

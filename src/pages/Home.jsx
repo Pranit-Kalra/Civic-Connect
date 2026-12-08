@@ -116,7 +116,7 @@ function Home({ currentUser }) {
         </div>
       </section>
 
-      <section id="categories" className="section section-outlined" style={{ backgroundColor: '#ffffff', borderRadius: '20px', margin: '2.5rem auto' }}>
+      <section id="categories" className="section section-outlined section-categories">
         <h2 className="section-title">Issue Categories</h2>
         <p className="section-subtitle">We help manage and resolve problems across multiple departments.</p>
 
@@ -205,7 +205,7 @@ function Home({ currentUser }) {
       </section>
 
       <section id="community-feedback" className="testimonials-section">
-        <div className="section section-outlined" style={{ padding: '3rem 2rem' }}>
+        <div className="section section-outlined section-feedback-card">
           <h2 className="section-title">Community Ratings & Feedback</h2>
           <p className="section-subtitle">
             Verified ratings, real-time public reviews, and municipal resolution updates from local citizens.

@@ -31,12 +31,12 @@ function ManageIssues({ issues, resolvers, onAssignResolver, onUpdateStatus }) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-        <div>
-          <label style={{ fontSize: '0.8rem', fontWeight: 600, display: 'block', marginBottom: '0.2rem' }}>Category Filter:</label>
+      <div className="admin-filters-bar">
+        <div className="filter-field">
+          <label htmlFor="admin-category-filter">Category Filter:</label>
           <select
+            id="admin-category-filter"
             className="form-control"
-            style={{ width: '180px', padding: '0.4rem 0.8rem' }}
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
           >
@@ -50,11 +50,11 @@ function ManageIssues({ issues, resolvers, onAssignResolver, onUpdateStatus }) {
           </select>
         </div>
 
-        <div>
-          <label style={{ fontSize: '0.8rem', fontWeight: 600, display: 'block', marginBottom: '0.2rem' }}>Status Filter:</label>
+        <div className="filter-field">
+          <label htmlFor="admin-status-filter">Status Filter:</label>
           <select
+            id="admin-status-filter"
             className="form-control"
-            style={{ width: '180px', padding: '0.4rem 0.8rem' }}
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
           >
@@ -68,7 +68,7 @@ function ManageIssues({ issues, resolvers, onAssignResolver, onUpdateStatus }) {
       </div>
 
       <div className="table-container">
-        <table className="custom-table">
+        <table className="custom-table mobile-card-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -82,7 +82,7 @@ function ManageIssues({ issues, resolvers, onAssignResolver, onUpdateStatus }) {
           </thead>
           <tbody>
             {filteredIssues.length === 0 ? (
-              <tr>
+              <tr className="empty-table-row">
                 <td colSpan="7" style={{ textAlign: 'center', padding: '2rem' }}>
                   No issues match the selected filters.
                 </td>
@@ -90,18 +90,18 @@ function ManageIssues({ issues, resolvers, onAssignResolver, onUpdateStatus }) {
             ) : (
               filteredIssues.map((issue) => (
                 <tr key={issue.id}>
-                  <td><strong>#{issue.id}</strong></td>
-                  <td>
-                    <strong>{issue.title}</strong>
-                    <div style={{ fontSize: '0.78rem', color: '#64748b' }}>📍 {issue.location}</div>
+                  <td data-label="ID"><strong>#{issue.id}</strong></td>
+                  <td data-label="Issue Title">
+                    <div>
+                      <strong>{issue.title}</strong>
+                      <div className="table-subtext">📍 {issue.location}</div>
+                    </div>
                   </td>
-                  <td><span className="category-pill">{issue.category}</span></td>
-                  <td>👤 {issue.reportedBy}</td>
-                  <td>
-                    
+                  <td data-label="Category"><span className="category-pill">{issue.category}</span></td>
+                  <td data-label="Reported By">👤 {issue.reportedBy}</td>
+                  <td data-label="Assigned Resolver">
                     <select
-                      className="form-control"
-                      style={{ fontSize: '0.85rem', padding: '0.3rem' }}
+                      className="form-control table-select-control"
                       value={issue.assignedTo || ''}
                       onChange={(e) => handleResolverChange(issue.id, e.target.value)}
                     >
@@ -113,11 +113,9 @@ function ManageIssues({ issues, resolvers, onAssignResolver, onUpdateStatus }) {
                       ))}
                     </select>
                   </td>
-                  <td>
-                    
+                  <td data-label="Update Status">
                     <select
-                      className="form-control"
-                      style={{ fontSize: '0.85rem', padding: '0.3rem' }}
+                      className="form-control table-select-control"
                       value={issue.status}
                       onChange={(e) => handleStatusChange(issue.id, e.target.value)}
                     >
@@ -127,7 +125,7 @@ function ManageIssues({ issues, resolvers, onAssignResolver, onUpdateStatus }) {
                       <option value="Resolved">Resolved</option>
                     </select>
                   </td>
-                  <td>
+                  <td data-label="Current Status">
                     <StatusBadge status={issue.status} />
                   </td>
                 </tr>

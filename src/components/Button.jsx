@@ -1,21 +1,22 @@
-import React from 'react';
-
 function Button({
   children,
   onClick,
   variant = 'primary',
   size = '',
   type = 'button',
-  disabled = false
+  disabled = false,
+  className = '',
+  style
 }) {
-  const btnClass = `btn btn-${variant} ${size ? `btn-${size}` : ''}`;
+  const btnClass = `btn btn-${variant} ${size ? `btn-${size}` : ''} ${className}`.trim();
 
   return (
-    <button 
-      type={type} 
-      className={btnClass} 
+    <button
+      type={type}
+      className={btnClass}
       onClick={onClick}
       disabled={disabled}
+      style={style}
     >
       {children}
     </button>

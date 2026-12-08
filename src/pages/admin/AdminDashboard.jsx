@@ -34,15 +34,15 @@ function AdminDashboard({ issues, resolvers, users, departments }) {
       </div>
 
       <div style={{ marginTop: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+        <div className="section-header-row">
           <h2>Recent Grievance Submissions</h2>
-          <Link to="/admin/issues" style={{ color: '#2563eb', fontWeight: 600, fontSize: '0.9rem' }}>
+          <Link to="/admin/issues" className="section-action-link">
             Manage All Issues ({issues.length}) →
           </Link>
         </div>
 
         <div className="table-container">
-          <table className="custom-table">
+          <table className="custom-table mobile-card-table">
             <thead>
               <tr>
                 <th>ID</th>
@@ -58,14 +58,14 @@ function AdminDashboard({ issues, resolvers, users, departments }) {
             <tbody>
               {issues.slice(0, 5).map((issue) => (
                 <tr key={issue.id}>
-                  <td><strong>#{issue.id}</strong></td>
-                  <td><strong>{issue.title}</strong></td>
-                  <td>👤 {issue.reportedBy}</td>
-                  <td><span className="category-pill">{issue.category}</span></td>
-                  <td>🛠️ {issue.assignedTo || <span style={{ color: '#dc2626' }}>Unassigned</span>}</td>
-                  <td><StatusBadge status={issue.status} /></td>
-                  <td>{issue.date}</td>
-                  <td>
+                  <td data-label="ID"><strong>#{issue.id}</strong></td>
+                  <td data-label="Issue Title"><strong>{issue.title}</strong></td>
+                  <td data-label="Citizen">👤 {issue.reportedBy}</td>
+                  <td data-label="Category"><span className="category-pill">{issue.category}</span></td>
+                  <td data-label="Assigned Resolver">🛠️ {issue.assignedTo || <span style={{ color: '#dc2626' }}>Unassigned</span>}</td>
+                  <td data-label="Status"><StatusBadge status={issue.status} /></td>
+                  <td data-label="Date">{issue.date}</td>
+                  <td data-label="Action" className="table-action-cell">
                     <Button 
                       variant="outline" 
                       size="sm" 
