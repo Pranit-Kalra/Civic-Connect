@@ -126,12 +126,12 @@ const CATEGORIES = [
 ];
 
 const AVATAR_COLORS = [
-  'linear-gradient(135deg, #2563eb, #1d4ed8)',
-  'linear-gradient(135deg, #059669, #047857)',
-  'linear-gradient(135deg, #7c3aed, #6d28d9)',
-  'linear-gradient(135deg, #d97706, #b45309)',
-  'linear-gradient(135deg, #db2777, #be185d)',
-  'linear-gradient(135deg, #0284c7, #0369a1)'
+  '#702D3A',
+  '#965563',
+  '#8C6631',
+  '#2F5246',
+  '#5A3E44',
+  '#463B3E'
 ];
 
 function getAvatarColor(name) {

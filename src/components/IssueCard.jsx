@@ -31,13 +31,13 @@ function IssueCard({
           <h3 className="issue-card-title">{title}</h3>
         </div>
 
-        <div className="issue-card-meta" style={{ marginTop: '0.8rem' }}>
+        <div className="issue-card-meta">
           <span>📍 {location}</span>
           <span>📅 Reported: {date}</span>
         </div>
 
         <div className="issue-card-footer">
-          <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 'bold' }}>ID: #{id}</span>
+          <span className="issue-card-id">ID: #{id}</span>
           {onViewDetails && (
             <Button 
               variant="outline" 

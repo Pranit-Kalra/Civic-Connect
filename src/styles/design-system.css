@@ -1,0 +1,390 @@
+/* ==========================================================================
+   CIVIC CONNECT DESIGN SYSTEM
+   Burgundy + Beige Civic Engagement Palette (MyGov India & SaaS Inspired)
+   ========================================================================== */
+
+:root {
+  /* Core Light Theme Palette */
+  --primary: #702D3A;
+  --primary-hover: #58212C;
+  --primary-light: #F6EBED;
+  --secondary: #965563;
+  --accent: #C49A55;
+  --accent-soft: #FBF4E7;
+
+  /* Surfaces & Backgrounds */
+  --bg-page: #F5F0E8;
+  --surface: #FFFCF7;
+  --surface-muted: #EFE8DC;
+  --surface-subtle: #E9DFD0;
+  --light: #EFE8DC;
+
+  /* Typography & Borders */
+  --dark: #241C1E;
+  --text-main: #30282A;
+  --text-body: #483D40;
+  --text-muted: #6E6164;
+  --border: #E5DCD1;
+  --border-strong: #D2C4B4;
+
+  /* Inputs */
+  --input-bg: #FFFCF7;
+  --input-text: #30282A;
+
+  /* Hero & Banner Surfaces */
+  --hero-surface: #702D3A;
+  --hero-surface-deep: #56202B;
+  --hero-text: #FFFCF7;
+  --hero-muted: #EBDDDF;
+  --footer-bg: #241C1E;
+  --footer-text: #CFC3BF;
+
+  /* Semantic Status Tokens */
+  --pending-bg: #FBF1DB;
+  --pending-text: #835412;
+  --assigned-bg: #F4E7EA;
+  --assigned-text: #702D3A;
+  --progress-bg: #E7F0F0;
+  --progress-text: #224F54;
+  --resolved-bg: #E6F1EA;
+  --resolved-text: #1F5B37;
+  --danger-bg: #FDF0F0;
+  --danger-border: #DCA5A5;
+  --danger-text: #8F2424;
+
+  /* Shape, Elevation & Motion */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(48, 40, 42, 0.06), 0 1px 2px rgba(48, 40, 42, 0.04);
+  --shadow-lg: 0 10px 26px rgba(48, 40, 42, 0.1);
+  --transition: all 0.18s ease-in-out;
+
+  /* Accessibility Dynamic Variables */
+  --a11y-font-scale: 1;
+  --a11y-line-height: 1.6;
+  --a11y-letter-spacing: 0em;
+}
+
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #1D191B;
+  --surface: #2B2326;
+  --surface-muted: #352B2F;
+  --surface-subtle: #403439;
+  --light: #352B2F;
+
+  --primary: #C17A88;
+  --primary-hover: #D2929F;
+  --primary-light: #3C2B31;
+  --secondary: #A86B78;
+  --accent: #D5B477;
+  --accent-soft: #382F22;
+
+  --dark: #FAF4F1;
+  --text-main: #F5EDE9;
+  --text-body: #E2D5CF;
+  --text-muted: #BFB0AA;
+  --border: #45383D;
+  --border-strong: #5D4C53;
+
+  --input-bg: #1D191B;
+  --input-text: #F5EDE9;
+
+  --hero-surface: #2B2326;
+  --hero-surface-deep: #1D191B;
+  --hero-text: #F5EDE9;
+  --hero-muted: #D8C9C4;
+  --footer-bg: #161214;
+  --footer-text: #BFB0AA;
+
+  --pending-bg: #3C301A;
+  --pending-text: #ECC574;
+  --assigned-bg: #402930;
+  --assigned-text: #E9ACB8;
+  --progress-bg: #1E3437;
+  --progress-text: #8FD0D5;
+  --resolved-bg: #1C3726;
+  --resolved-text: #86D3A3;
+  --danger-bg: #3D1F22;
+  --danger-border: #8C4449;
+  --danger-text: #F4B3B5;
+
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE (Mutually Exclusive with Invert Colors)
+   ========================================================================== */
+
+html[data-contrast="high"] {
+  --bg-page: #000000;
+  --surface: #000000;
+  --surface-muted: #0D0D0D;
+  --surface-subtle: #1A1A1A;
+  --light: #0D0D0D;
+
+  --primary: #FFFF00;
+  --primary-hover: #FDE047;
+  --primary-light: #1A1A1A;
+  --secondary: #FFFFFF;
+  --accent: #00FFFF;
+  --accent-soft: #1A1A1A;
+
+  --dark: #FFFFFF;
+  --text-main: #FFFFFF;
+  --text-body: #FFFFFF;
+  --text-muted: #E5E7EB;
+  --border: #FFFFFF;
+  --border-strong: #FFFF00;
+
+  --input-bg: #000000;
+  --input-text: #FFFFFF;
+
+  --hero-surface: #000000;
+  --hero-surface-deep: #000000;
+  --hero-text: #FFFFFF;
+  --hero-muted: #FFFFFF;
+  --footer-bg: #000000;
+  --footer-text: #FFFFFF;
+
+  --pending-bg: #000000;
+  --pending-text: #FFFF00;
+  --assigned-bg: #000000;
+  --assigned-text: #00FFFF;
+  --progress-bg: #000000;
+  --progress-text: #00FFFF;
+  --resolved-bg: #000000;
+  --resolved-text: #00FF00;
+  --danger-bg: #000000;
+  --danger-border: #FF5555;
+  --danger-text: #FF8888;
+
+  --shadow: none;
+  --shadow-lg: none;
+}
+
+html[data-contrast="high"] *,
+html[data-contrast="high"] *::before,
+html[data-contrast="high"] *::after {
+  box-shadow: none !important;
+}
+
+html[data-contrast="high"] .btn-primary {
+  background-color: #FFFF00 !important;
+  color: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+html[data-contrast="high"] .btn-outline,
+html[data-contrast="high"] .btn-secondary {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+html[data-contrast="high"] .badge,
+html[data-contrast="high"] .category-pill,
+html[data-contrast="high"] .role-tag {
+  border: 1.5px solid currentColor;
+}
+
+html[data-contrast="high"] .hero,
+html[data-contrast="high"] .citizen-profile-card,
+html[data-contrast="high"] .about-stats-banner,
+html[data-contrast="high"] .cta-banner-card {
+  background: #000000 !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+html[data-contrast="high"] a,
+html[data-contrast="high"] .section-action-link,
+html[data-contrast="high"] .auth-inline-link {
+  color: #00FFFF !important;
+}
+
+html[data-contrast="high"] :focus-visible {
+  outline: 3px solid #FFFF00 !important;
+  outline-offset: 2px !important;
+}
+
+html[data-contrast="high"] .form-control,
+html[data-contrast="high"] input,
+html[data-contrast="high"] select,
+html[data-contrast="high"] textarea {
+  border: 2px solid #FFFFFF !important;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-contrast="high"] .alert-banner {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+/* ==========================================================================
+   INVERT COLORS & GRAYSCALE
+   ========================================================================== */
+
+html[data-invert="true"] {
+  background-color: #FFFFFF;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-invert="true"] img,
+html[data-invert="true"] video,
+html[data-invert="true"] picture,
+html[data-invert="true"] .a11y-preserve-visual {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-grayscale="true"] {
+  filter: grayscale(1);
+}
+
+html[data-invert="true"][data-grayscale="true"] {
+  filter: invert(1) hue-rotate(180deg) grayscale(1);
+}
+
+/* ==========================================================================
+   HIGHLIGHT LINKS, REMOVE DECORATIVE IMAGES, BIGGER CURSOR
+   ========================================================================== */
+
+html[data-highlight-links="true"] a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  text-decoration-thickness: 2px !important;
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+html[data-contrast="high"][data-highlight-links="true"] a {
+  outline: 2px solid #FFFF00 !important;
+}
+
+html[data-hide-images="true"] .issue-card-img,
+html[data-hide-images="true"] img[data-a11y-decorative="true"] {
+  display: none !important;
+}
+
+html[data-big-cursor="true"],
+html[data-big-cursor="true"] body,
+html[data-big-cursor="true"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M6 4 L6 36 L14 28 L20 40 L25 38 L19 26 L30 26 Z' fill='%23000000' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto !important;
+}
+
+html[data-big-cursor="true"] a,
+html[data-big-cursor="true"] a *,
+html[data-big-cursor="true"] button,
+html[data-big-cursor="true"] button *,
+html[data-big-cursor="true"] select,
+html[data-big-cursor="true"] label[for],
+html[data-big-cursor="true"] [role="button"],
+html[data-big-cursor="true"] .star-bar-row,
+html[data-big-cursor="true"] .category-chip,
+html[data-big-cursor="true"] .role-btn,
+html[data-big-cursor="true"] .faq-question {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='18' cy='10' r='5' fill='%23ffff00' stroke='%23000000' stroke-width='2.5'/%3E%3Cpath d='M15 10 L15 26 L10 22 L7 25 L16 37 L30 37 L33 22 L21 19 L21 10 Z' fill='%23000000' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 16 6, pointer !important;
+}
+
+html[data-big-cursor="true"] input[type="text"],
+html[data-big-cursor="true"] input[type="email"],
+html[data-big-cursor="true"] input[type="password"],
+html[data-big-cursor="true"] input[type="tel"],
+html[data-big-cursor="true"] input[type="url"],
+html[data-big-cursor="true"] textarea {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M13 6 H27 M20 6 V34 M13 34 H27' stroke='%23000000' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M13 6 H27 M20 6 V34 M13 34 H27' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 20 20, text !important;
+}
+
+/* ==========================================================================
+   READING GUIDE, FOCUS MODE & HIDE ANIMATIONS
+   ========================================================================== */
+
+.a11y-reading-guide {
+  position: fixed;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+  z-index: 9990;
+  background: rgba(196, 154, 85, 0.14);
+  border-top: 1px solid rgba(112, 45, 58, 0.45);
+  border-bottom: 1px solid rgba(112, 45, 58, 0.45);
+  display: flex;
+  align-items: center;
+}
+
+.a11y-reading-guide-line {
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary);
+  opacity: 0.9;
+}
+
+html[data-contrast="high"] .a11y-reading-guide {
+  background: rgba(255, 255, 0, 0.18);
+  border-color: #FFFF00;
+}
+
+html[data-contrast="high"] .a11y-reading-guide-line {
+  background-color: #FFFF00;
+}
+
+html[data-focus-mode="true"] .section-outlined,
+html[data-focus-mode="true"] .dashboard-outlined {
+  box-shadow: none !important;
+}
+
+html[data-focus-mode="true"] .hero-badge-pill,
+html[data-focus-mode="true"] .civic-top-strip {
+  opacity: 0.85;
+}
+
+html[data-focus-mode="true"] .stat-card,
+html[data-focus-mode="true"] .issue-card,
+html[data-focus-mode="true"] .category-card,
+html[data-focus-mode="true"] .about-card,
+html[data-focus-mode="true"] .creator-card-box,
+html[data-focus-mode="true"] .comment-feed-card,
+html[data-focus-mode="true"] .announcement-item {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html[data-focus-mode="true"] .pulse-dot,
+html[data-focus-mode="true"] .api-dot {
+  animation: none !important;
+}
+
+html[data-focus-mode="true"] :focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
