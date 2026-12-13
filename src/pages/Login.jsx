@@ -91,14 +91,15 @@ function Login({ onLogin, initialUsers = [], resolvers = [] }) {
 
   return (
     <div className="auth-container">
-      <div className="auth-card" style={{ maxWidth: '480px' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>Welcome Back</h2>
-        <p style={{ textAlign: 'center', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
-          Sign in to access your CivicConnect portal profile
-        </p>
+      <div className="auth-card auth-card--wide">
+        <div className="auth-header-block">
+          <span className="auth-eyebrow">CivicConnect Portal</span>
+          <h2>Welcome Back</h2>
+          <p>Sign in to access your Citizen, Resolver, or Admin dashboard.</p>
+        </div>
 
         {errorMessage && (
-          <div className="alert-banner" style={{ backgroundColor: '#fef2f2', borderColor: '#ef4444', color: '#991b1b', marginBottom: '1.25rem' }}>
+          <div className="alert-banner alert-danger">
             ⚠️ {errorMessage}
           </div>
         )}
@@ -148,10 +149,10 @@ function Login({ onLogin, initialUsers = [], resolvers = [] }) {
           </div>
 
           <div className="form-group">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="password-label-row">
               <label htmlFor="password">Password *</label>
               {password && (
-                <span style={{ fontSize: '0.78rem', color: isPasswordValid ? '#059669' : '#d97706', fontWeight: 600 }}>
+                <span className={`password-status-text ${isPasswordValid ? 'valid' : 'pending'}`}>
                   {isPasswordValid ? '✓ Valid Length' : `${password.length}/6 characters`}
                 </span>
               )}
@@ -192,25 +193,25 @@ function Login({ onLogin, initialUsers = [], resolvers = [] }) {
                 {isPasswordValid ? '✓' : '○'} Min 6 characters
               </span>
               <span className={`requirement-chip ${hasLettersAndNumbers ? 'valid' : ''}`}>
-                {hasLettersAndNumbers ? '✓' : '○'} Letters & numbers
+                {hasLettersAndNumbers ? '✓' : '○'} Letters &amp; numbers
               </span>
             </div>
           </div>
 
           <div className="auth-demo-box">
-            💡 <strong>System Accounts & Passwords:</strong><br />
+            💡 <strong>System Accounts &amp; Passwords:</strong><br />
             • <strong>Citizen:</strong> No default citizen accounts. <Link to="/register" className="auth-inline-link">Create a new account</Link> to log in.<br />
             • <strong>Resolvers:</strong> <code>rahul.sharma@civicconnect.gov</code> / Password: <code>resolver123</code><br />
             • <strong>Admin:</strong> <code>admin@civicconnect.gov</code> / Password: <code>admin123</code>
           </div>
 
-          <Button type="submit" variant="primary" style={{ width: '100%', marginTop: '0.5rem' }}>
+          <Button type="submit" variant="primary" className="auth-submit-btn">
             Login to Dashboard →
           </Button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem' }}>
-          Need a citizen account? <Link to="/register" style={{ color: '#2563eb', fontWeight: 600 }}>Create an Account</Link>
+        <p className="auth-switch-text">
+          Need a citizen account? <Link to="/register" className="auth-inline-link">Create an Account</Link>
         </p>
       </div>
     </div>

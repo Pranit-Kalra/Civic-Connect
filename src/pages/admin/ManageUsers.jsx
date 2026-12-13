@@ -58,7 +58,7 @@ function ManageUsers({ users }) {
                   <td data-label="Phone">{user.phone || 'N/A'}</td>
                   <td data-label="City">📍 {user.city || 'Rajpura'}</td>
                   <td data-label="System Role">
-                    <span className="role-tag" style={{ backgroundColor: user.role === 'admin' ? '#ef4444' : user.role === 'resolver' ? '#8b5cf6' : '#2563eb' }}>
+                    <span className={`role-tag role-tag--${user.role}`}>
                       {user.role}
                     </span>
                   </td>

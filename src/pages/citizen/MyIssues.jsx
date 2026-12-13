@@ -27,7 +27,7 @@ function MyIssues({ issues, currentUser }) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+      <div className="filter-pills-row">
         {['All', 'Pending', 'Assigned', 'In Progress', 'Resolved'].map((status) => (
           <button
             key={status}

@@ -262,7 +262,7 @@ function App() {
       {/* Navbar rendered on all pages */}
       <Navbar currentUser={currentUser} onLogout={handleLogout} />
 
-      <main className="main-content">
+      <main id="main-content" className="main-content">
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home currentUser={currentUser} />} />

@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import PublicComments from '../components/PublicComments';
@@ -50,40 +50,42 @@ function Home({ currentUser }) {
   return (
     <div>
       <section className="hero">
-        <div className="hero-badge-pill">
-          ✨ Over 1,200+ Civic Issues Resolved This Month
-        </div>
-
-        <h1>Report. Track. Resolve.</h1>
-        <p>
-          Connect citizens with local municipal authorities responsible for making our communities cleaner, safer, and better for everyone.
-        </p>
-
-        <div className="hero-cta">
-          <Button variant="primary" onClick={handleReportClick}>
-            🚨 Report an Issue
-          </Button>
-          <Button variant="primary" style={{ color: 'white', borderColor: '#475569' }} onClick={handleGetStartedClick}>
-            Get Started →
-          </Button>
-        </div>
-
-        <div className="hero-stats-row">
-          <div className="hero-stat-box">
-            <div className="h-stat-number">98%</div>
-            <div className="h-stat-label">Resolution Rate</div>
+        <div className="hero-inner">
+          <div className="hero-badge-pill">
+            Citizen Grievance Redressal • Over 1,200+ Issues Resolved
           </div>
-          <div className="hero-stat-box">
-            <div className="h-stat-number">&lt; 24h</div>
-            <div className="h-stat-label">Avg. Response Time</div>
+
+          <h1>Report. Track. Resolve.</h1>
+          <p>
+            Connect citizens with local municipal authorities responsible for making our neighborhoods cleaner, safer, and more accountable.
+          </p>
+
+          <div className="hero-cta">
+            <Button variant="accent" onClick={handleReportClick}>
+              🚨 Report an Issue
+            </Button>
+            <Button variant="hero-outline" onClick={handleGetStartedClick}>
+              Get Started →
+            </Button>
           </div>
-          <div className="hero-stat-box">
-            <div className="h-stat-number">15k+</div>
-            <div className="h-stat-label">Issues Resolved</div>
-          </div>
-          <div className="hero-stat-box">
-            <div className="h-stat-number">50+</div>
-            <div className="h-stat-label">Municipal Wards</div>
+
+          <div className="hero-stats-row">
+            <div className="hero-stat-box">
+              <div className="h-stat-number">98%</div>
+              <div className="h-stat-label">Resolution Rate</div>
+            </div>
+            <div className="hero-stat-box">
+              <div className="h-stat-number">&lt; 24h</div>
+              <div className="h-stat-label">Avg. Response Time</div>
+            </div>
+            <div className="hero-stat-box">
+              <div className="h-stat-number">15k+</div>
+              <div className="h-stat-label">Issues Resolved</div>
+            </div>
+            <div className="hero-stat-box">
+              <div className="h-stat-number">50+</div>
+              <div className="h-stat-label">Municipal Wards</div>
+            </div>
           </div>
         </div>
       </section>
@@ -274,7 +276,21 @@ function Home({ currentUser }) {
       </section>
 
       <footer className="footer">
-        <p>© 2026 CivicConnect Platform. Built for transparent, empowered communities.</p>
+        <div className="footer-inner">
+          <div className="footer-brand-row">
+            <strong>CivicConnect</strong>
+            <span>Municipal Citizen Engagement &amp; Grievance Platform</span>
+          </div>
+          <div className="footer-links">
+            <a href="#how-it-works">How It Works</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+            <a href="#community-feedback">Feedback</a>
+            <a href="#faq">FAQ</a>
+            <Link to={currentUser ? `/${currentUser.role}/dashboard` : '/login'}>Portal</Link>
+          </div>
+          <p className="footer-copy">© 2026 CivicConnect Platform. Built for transparent, empowered communities.</p>
+        </div>
       </footer>
     </div>
   );

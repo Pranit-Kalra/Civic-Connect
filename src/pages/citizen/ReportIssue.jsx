@@ -45,8 +45,8 @@ function ReportIssue({ onAddIssue, currentUser }) {
       </div>
 
       <div className="form-card">
-        <div className="alert-banner" style={{ marginBottom: '1.5rem', fontSize: '0.85rem' }}>
-          📌 <strong>State Demonstration:</strong> Submitting this form calls the <code>onAddIssue</code> function prop, adding the new complaint into React local state!
+        <div className="alert-banner form-info-banner">
+          📌 <strong>Submission Guide:</strong> Provide clear location and details so the municipal department can route and resolve your ticket quickly.
         </div>
 
         <form onSubmit={handleSubmit}>
@@ -116,7 +116,7 @@ function ReportIssue({ onAddIssue, currentUser }) {
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
             />
-            <small style={{ color: '#64748b', fontSize: '0.78rem', marginTop: '0.2rem' }}>
+            <small className="form-hint-text">
               Leave blank to use default category thumbnail image.
             </small>
           </div>

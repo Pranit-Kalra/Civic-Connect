@@ -62,7 +62,7 @@ function AdminDashboard({ issues, resolvers, users, departments }) {
                   <td data-label="Issue Title"><strong>{issue.title}</strong></td>
                   <td data-label="Citizen">👤 {issue.reportedBy}</td>
                   <td data-label="Category"><span className="category-pill">{issue.category}</span></td>
-                  <td data-label="Assigned Resolver">🛠️ {issue.assignedTo || <span style={{ color: '#dc2626' }}>Unassigned</span>}</td>
+                  <td data-label="Assigned Resolver">🛠️ {issue.assignedTo || <span className="text-unassigned">Unassigned</span>}</td>
                   <td data-label="Status"><StatusBadge status={issue.status} /></td>
                   <td data-label="Date">{issue.date}</td>
                   <td data-label="Action" className="table-action-cell">

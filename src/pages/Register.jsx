@@ -64,27 +64,28 @@ function Register({ onLogin, onAddUser, users = [], resolvers = [] }) {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>Create Citizen Account</h2>
-        <p style={{ textAlign: 'center', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
-          Join CivicConnect as a Citizen to report & track local civic issues
-        </p>
+        <div className="auth-header-block">
+          <span className="auth-eyebrow">Citizen Registration</span>
+          <h2>Create Citizen Account</h2>
+          <p>Join CivicConnect as a Citizen to report &amp; track local civic issues</p>
+        </div>
 
         {errorMessage && (
-          <div className="alert-banner" style={{ backgroundColor: '#fef2f2', borderColor: '#ef4444', color: '#991b1b', marginBottom: '1.25rem' }}>
+          <div className="alert-banner alert-danger">
             ⚠️ {errorMessage}{' '}
-            <Link to="/login" style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline', marginLeft: '0.25rem' }}>
+            <Link to="/login" className="auth-inline-link auth-inline-link--underlined">
               Go to Login →
             </Link>
           </div>
         )}
 
         {successMessage ? (
-          <div className="alert-banner" style={{ backgroundColor: '#d1fae5', borderColor: '#10b981', color: '#065f46', textAlign: 'center' }}>
+          <div className="alert-banner alert-success" style={{ textAlign: 'center' }}>
             ✅ {successMessage}
           </div>
         ) : (
-          <div className="alert-banner" style={{ marginBottom: '1.25rem', fontSize: '0.82rem' }}>
-            👤 Creating your account will register your profile (Name, Email, City) into the system and display your profile on the Citizen Dashboard & Admin directory.
+          <div className="alert-banner auth-info-banner">
+            👤 Creating your account registers your profile (Name, Email, City) into the portal for your Citizen Dashboard &amp; Admin directory.
           </div>
         )}
 
@@ -158,13 +159,13 @@ function Register({ onLogin, onAddUser, users = [], resolvers = [] }) {
             />
           </div>
 
-          <Button type="submit" variant="primary" style={{ width: '100%', marginTop: '1rem' }}>
+          <Button type="submit" variant="primary" className="auth-submit-btn">
             Register Citizen Account →
           </Button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem' }}>
-          Already registered? <Link to="/login" style={{ color: '#2563eb', fontWeight: 600 }}>Login here</Link>
+        <p className="auth-switch-text">
+          Already registered? <Link to="/login" className="auth-inline-link">Login here</Link>
         </p>
       </div>
     </div>
